@@ -29,6 +29,10 @@ source "amazon-ebs" "ubuntu" {
   region          = "us-east-2"
   source_ami      = data.amazon-ami.ubuntu.id
   ssh_username    = "ubuntu"
+
+  # By default, Packer's temporary security group allows SSH from any IP address. Only allow the public IP address of
+  # the computer running Packer.
+  temporary_security_group_source_public_ip = true
 }
 
 # Specify the build steps here
