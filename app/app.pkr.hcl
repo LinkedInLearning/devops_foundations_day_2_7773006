@@ -33,6 +33,9 @@ source "amazon-ebs" "ubuntu" {
   # By default, Packer's temporary security group allows SSH from any IP address. Only allow the public IP address of
   # the computer running Packer.
   temporary_security_group_source_public_ip = true
+
+  # Remove Packer's temporary public key from the image.
+  ssh_clear_authorized_keys = true
 }
 
 # Specify the build steps here
